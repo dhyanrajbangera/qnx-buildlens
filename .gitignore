@@ -5,3 +5,8 @@ build/
 dist/
 .venv/
 qnx-buildlens-report.*
+buildlens-report.*
+work/
+reports/
+*.whl
+*.tar.gz

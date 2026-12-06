@@ -4,13 +4,29 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "qnx-buildlens"
-version = "0.2.0"
-description = "Evidence-first static checks for projects targeting QNX 8.0"
+version = "0.3.0"
+description = "Offline, evidence-first repository scans for QNX 8.0 projects"
 readme = "README.md"
 requires-python = ">=3.10"
 license = {file = "LICENSE"}
 authors = [{name = "QNX BuildLens contributors"}]
 keywords = ["qnx", "static-analysis", "developer-tools", "realtime"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Software Development :: Build Tools",
+    "Topic :: Software Development :: Quality Assurance",
+]
+
+[project.urls]
+Homepage = "https://github.com/dhyanrajbangera/qnx-buildlens"
+Repository = "https://github.com/dhyanrajbangera/qnx-buildlens"
+Issues = "https://github.com/dhyanrajbangera/qnx-buildlens/issues"
 
 [project.scripts]
 qnx-buildlens = "qnx_buildlens.cli:main"

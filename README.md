@@ -1,78 +1,108 @@
 # QNX BuildLens
 
-**Find QNX evidence in a codebase, cite where it lives, and optionally enforce selected checks in CI.**
+**A local, evidence-first scanner for QNX 8.0 project repositories.**
 
 ![QNX BuildLens scans project files, reports cited findings, and supports optional CI gates](assets/buildlens-overview.png)
 
-QNX BuildLens is an offline command-line tool for reviewing projects that target QNX 8.0. It searches selected source, build, and configuration files, then writes a Markdown report with file-and-line references. An optional JSON report supports follow-up automation. Project files stay on the host.
+**Project status:** the host scanner and optional CI requirements are implemented. The example QNX program has not yet been built or run with QNX SDP 8.0.
 
-## Workflow
+QNX BuildLens helps reviewers find QNX-related clues across source, build, and configuration files. It produces a Markdown report with relative file paths, line numbers, and short excerpts. An optional JSON report is available for automation. Scanning is local; the tool does not upload repository files.
 
-1. Point BuildLens at a project directory.
-2. It scans text files for six categories of QNX-related signals.
-3. It writes a report containing matching paths, line numbers, and excerpts.
-4. Add `--require` checks when a CI job should fail if chosen signals are absent.
+## Quick start
 
-The sample findings in the cover image come from the included example files. They illustrate report citations; they are not evidence that the example has been built on QNX.
-
-## Checks
-
-| Key | Example signals |
-|---|---|
-| `compiler` | `qcc`, `q++` |
-| `qnx_make` | `nto`, `.bld`, `mkifs` |
-| `toolchain` | QNX target variants such as `gcc_ntoaarch64le` |
-| `qnx_api` | Headers and APIs such as `ChannelCreate`, `MsgSend`, `slog2` |
-| `runtime_config` | `procnto`, startup and image configuration |
-| `qnx_version` | Explicit QNX 8.0 version references |
-
-BuildLens reports matches and missing signals. It does not certify a project: text matches can be examples or documentation, and a static scan cannot prove compilation, runtime behavior, timing, or safety.
-
-## Install
-
-Requires Python 3.10 or newer. Install from this repository:
+Requires Python 3.10 or newer. Install the package from the repository:
 
 ```sh
 python -m pip install .
 ```
 
-The scanner has no third-party runtime dependencies.
-
-## Run a scan
+Scan a project and write both report formats:
 
 ```sh
 qnx-buildlens ./path/to/project --output buildlens-report.md --json buildlens-report.json
 ```
 
-Without installing the command:
+For a source checkout without installing the command:
 
 ```sh
-python -m qnx_buildlens.cli ./path/to/project
+python -m qnx_buildlens.cli ./path/to/project --output buildlens-report.md
 ```
 
-The scanner reads selected source, build, configuration, and documentation text files up to 1 MB. It skips hidden folders, common generated output folders, and dependency directories. Put reports outside the scanned tree so later scans do not inspect previous reports.
+## What it checks
 
-## Add a CI gate
+| Check key | Example signals |
+|---|---|
+| `compiler` | QNX compiler drivers `qcc` and `q++` |
+| `qnx_make` | `nto`, `.bld`, and `mkifs` build conventions |
+| `toolchain` | QNX target variants such as `gcc_ntoaarch64le` |
+| `qnx_api` | QNX headers and APIs such as `ChannelCreate`, `MsgSend`, and `slog2` |
+| `runtime_config` | `procnto`, startup images, and image configuration |
+| `qnx_version` | Explicit QNX 8.0 version references |
 
-Require only the evidence relevant to your project. Repeat `--require` for each check; BuildLens still writes the report and returns exit code `1` if a requested group is missing.
+These are independent signal groups. A project does not need every group, so CI checks are opt-in.
+For readability, the report lists at most 12 distinct citations per group and marks groups whose lists were capped.
+
+## CI requirements
+
+Use `--require` for the evidence that matters to your project. Repeat the option to require more than one group:
 
 ```sh
 qnx-buildlens ./path/to/project --require compiler --require toolchain --require qnx_api
 ```
 
-Exit codes: `0` report generated and required checks found; `1` report generated but a required group is missing; `2` invalid project path or output error.
+BuildLens writes the report even when a required group is missing. It then exits with code `1` so a CI job can fail clearly.
 
-## Example and QNX validation
+## Command reference
 
-`examples/minimal-qnx-service/` contains a small QNX Neutrino channel-service source file and a Makefile using `qcc`. BuildLens can scan it on the host:
+| Option | Purpose |
+|---|---|
+| `--version` | Print the installed BuildLens version |
+| `--output PATH` or `-o PATH` | Write the Markdown report |
+| `--json PATH` | Also write a JSON report |
+| `--require CHECK` | Require a signal group; repeat for additional groups |
+
+Exit codes are `0` when the report is written and all requested groups are present, `1` when one or more requested groups are missing, and `2` for an invalid project path or report-writing error.
+
+## Reports and privacy
+
+- Markdown is intended for people; JSON is intended for scripts and integrations.
+- JSON reports include `schema_version: 1` so downstream tools can identify the report structure.
+- The version 1 contract is published in [schemas/report-v1.schema.json](schemas/report-v1.schema.json).
+- File citations are relative to the scanned project. The report records the project directory name instead of its full local path.
+- Reports can include excerpts from matched source lines. Review them before sharing a report publicly.
+- Each signal group lists up to 12 distinct citations; the report marks groups whose lists were capped.
+- Put report outputs outside the tree being scanned when convenient. The active Markdown and JSON output paths are excluded from that scan.
+- Report files are written to a temporary file and then atomically replaced, reducing the chance of leaving a partial report after an interrupted write.
+
+## Scan scope and limits
+
+BuildLens scans selected C/C++ source, scripts, build files, configuration, and documentation text, including C/C++ headers and sources, Python, shell, Make/CMake, JSON, XML, TOML, INI, YAML, Markdown, and plain text. It skips hidden directories, common generated and dependency directories, symbolic-link files, and files larger than 1 MB. Unreadable files or directories are skipped and counted.
+
+A text match is a review lead, not proof. Comments, examples, or copied documentation may match; valid projects may also use conventions this scanner does not recognize. The scan does not compile, execute, certify, or assess the safety of a QNX program. It does not establish timing behavior, runtime correctness, or target compatibility.
+
+**A real QNX 8.0 build and target run remain necessary to validate target behavior.**
+
+## Example program
+
+`examples/minimal-qnx-channel/` contains a small QNX Neutrino channel lifecycle example and a Makefile using `qcc`. BuildLens can scan the example on any supported host:
 
 ```sh
-python -m qnx_buildlens.cli examples/minimal-qnx-service --output work/example-report.md
+python -m qnx_buildlens.cli examples/minimal-qnx-channel --output work/example-report.md
 ```
 
-BuildLens itself runs on the host and supports QNX development by locating QNX toolchain, target, API, and image-configuration evidence. The included C example is intended for QNX SDP 8.0, but has not yet been built or run on QEMU or hardware. A real QNX build and target run are required to verify it.
+The example is intended for QNX SDP 8.0 with the `gcc_ntoaarch64le` variant:
 
-See [project progress levels](LEVELS.md) for what is implemented and what remains.
+```sh
+cd examples/minimal-qnx-channel
+make QNX_VARIANT=gcc_ntoaarch64le
+./qnx-channel-demo
+```
+
+Those are build instructions, not a report of a verified build. QNX headers, `qcc`, and a suitable QNX target are required; this repository does not bundle the QNX SDK.
+
+## Development
+
+BuildLens uses only the Python standard library at runtime. See [CONTRIBUTING.md](CONTRIBUTING.md) for scope and contribution guidance. Project progress and the remaining QNX validation milestone are documented in [LEVELS.md](LEVELS.md).
 
 ## License
 

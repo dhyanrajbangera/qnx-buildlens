@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/dhyanrajbangera/qnx-buildlens/main/schemas/report-v1.schema.json",
+  "title": "QNX BuildLens report version 1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "tool",
+    "version",
+    "project",
+    "scanned_files",
+    "skipped_large_files",
+    "skipped_unreadable_paths",
+    "checks",
+    "limitations",
+    "summary"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "tool": {
+      "const": "QNX BuildLens"
+    },
+    "version": {
+      "type": "string"
+    },
+    "project": {
+      "type": "string",
+      "description": "Project directory name; excludes the host's absolute path."
+    },
+    "scanned_files": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "skipped_large_files": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "skipped_unreadable_paths": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "checks": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {
+        "$ref": "#/$defs/check"
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "summary": {
+      "type": "string"
+    }
+  },
+  "$defs": {
+    "evidence": {
+      "type": "object",
+      "required": ["path", "line", "kind", "excerpt"],
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "Project-relative source path."
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "kind": {
+          "enum": ["compiler", "build", "target", "api", "runtime", "version"]
+        },
+        "excerpt": {
+          "type": "string",
+          "maxLength": 221
+        }
+      }
+    },
+    "check": {
+      "type": "object",
+      "required": ["key", "label", "status", "explanation", "evidence", "truncated"],
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "enum": ["compiler", "qnx_make", "toolchain", "qnx_api", "runtime_config", "qnx_version"]
+        },
+        "label": {
+          "type": "string"
+        },
+        "status": {
+          "enum": ["found", "not found"]
+        },
+        "explanation": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "array",
+          "maxItems": 12,
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        },
+        "truncated": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

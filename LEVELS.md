@@ -12,6 +12,13 @@
 - Keep checks opt-in, because not every valid QNX project uses every API or build convention.
 - Add a project overview graphic in SVG and PNG.
 
+## Level 2.1 — Reliability and privacy (0.3.0)
+
+- Add a versioned JSON report schema and a CLI version option.
+- Keep report citations relative and avoid writing the host's full project path into reports.
+- Exclude the active report outputs from scans, skip symbolic-link files, and count unreadable paths.
+- Write reports atomically and format source excerpts safely for Markdown.
+
 ## Level 3 — QNX target validation (planned)
 
 - Build the example with QNX SDP 8.0 and `qcc` for a named QEMU or hardware target.
