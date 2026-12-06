@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qnx-buildlens"
+version = "0.2.0"
+description = "Evidence-first static checks for projects targeting QNX 8.0"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+authors = [{name = "QNX BuildLens contributors"}]
+keywords = ["qnx", "static-analysis", "developer-tools", "realtime"]
+
+[project.scripts]
+qnx-buildlens = "qnx_buildlens.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["qnx_buildlens*"]

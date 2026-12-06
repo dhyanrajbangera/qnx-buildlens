@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1000" viewBox="0 0 1500 1000" role="img" aria-labelledby="title desc">
+<title id="title">QNX BuildLens workflow</title>
+<desc id="desc">BuildLens scans local project files, cites QNX related signals, and can enforce selected checks in continuous integration.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#071522"/><stop offset="1" stop-color="#103044"/></linearGradient>
+  <pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" fill="none" stroke="#7eb5c2" stroke-opacity=".08"/></pattern>
+  <style>text{font-family:Inter,Segoe UI,Arial,sans-serif;fill:#eff7f8}.mono{font-family:Consolas,monospace}.muted{fill:#afc4ce}.label{font-size:17px;font-weight:700;letter-spacing:1.4px}.tiny{font-size:12px;font-weight:700;letter-spacing:.3px}</style>
+</defs>
+<rect width="1500" height="1000" rx="30" fill="url(#bg)"/><rect width="1500" height="1000" rx="30" fill="url(#grid)"/>
+<circle cx="98" cy="88" r="15" fill="none" stroke="#5de0d1" stroke-width="4"/><path d="M109 99l13 13" stroke="#5de0d1" stroke-width="5" stroke-linecap="round"/>
+<text x="145" y="96" font-size="19" font-weight="700" letter-spacing="1.4">QNX DEVELOPER TOOL</text>
+<rect x="1192" y="73" width="230" height="48" rx="24" fill="#123549" stroke="#2e6070"/><circle cx="1218" cy="97" r="6" fill="#63e6c7"/><text x="1235" y="103" font-size="16" font-weight="700">OFFLINE · LOCAL</text>
+<text x="80" y="220" font-size="66" font-weight="750">QNX BuildLens</text><text x="84" y="266" font-size="24" class="muted">Evidence-first checks for QNX 8.0 projects</text>
+<rect x="76" y="324" width="410" height="452" rx="22" fill="#102a3b" stroke="#2b5063"/>
+<text x="106" y="367" class="label" fill="#67ded1">01  PROJECT FILES</text>
+<rect x="104" y="390" width="354" height="54" rx="12" fill="#142f40" stroke="#24495a"/><text x="127" y="424" font-size="19" font-weight="700">my-qnx-project/</text>
+<text x="108" y="493" class="mono" font-size="18" fill="#75ded3">src/main.c</text><text x="108" y="526" class="mono" font-size="16" fill="#bdd0d8">#include &lt;sys/neutrino.h&gt;</text><text x="108" y="558" class="mono" font-size="16" fill="#f4cc78">ChannelCreate(0)</text>
+<path d="M108 572h344" stroke="#294a5b"/>
+<text x="108" y="620" class="mono" font-size="18" fill="#75ded3">Makefile</text><text x="108" y="649" class="mono" font-size="16" fill="#bdd0d8">CC = qcc</text><text x="108" y="681" class="mono" font-size="16" fill="#bdd0d8">gcc_ntoaarch64le</text>
+<rect x="107" y="709" width="160" height="34" rx="17" fill="#18384a" stroke="#31596a"/><text x="187" y="731" text-anchor="middle" font-size="12" font-weight="700" fill="#c7dde3">SOURCE + BUILD</text>
+<circle cx="750" cy="553" r="176" fill="#49ded2" opacity=".06"/><circle cx="750" cy="553" r="156" fill="none" stroke="#50d6cc" stroke-opacity=".35" stroke-width="2"/><circle cx="750" cy="553" r="132" fill="none" stroke="#50d6cc" stroke-opacity=".35" stroke-width="2"/>
+<circle cx="750" cy="553" r="98" fill="#102e3e" stroke="#5ad7cf" stroke-width="3"/><path d="M750 455v196M652 553h196M681 484l138 138M819 484L681 622" stroke="#285164" stroke-width="2"/>
+<circle cx="750" cy="553" r="53" fill="#59d7cc" opacity=".11"/><text x="750" y="542" text-anchor="middle" font-size="15" font-weight="700" fill="#80e6d9">SIGNAL</text><text x="750" y="577" text-anchor="middle" font-size="24" font-weight="700">SCAN</text>
+<path d="M815 621l52 52" stroke="#74e8dc" stroke-width="17" stroke-linecap="round"/><path d="M815 621l52 52" stroke="#173547" stroke-width="7" stroke-linecap="round"/>
+<g fill="#15384a" stroke="#306578"><rect x="553" y="733" width="64" height="38" rx="18"/><rect x="621" y="733" width="64" height="38" rx="18"/><rect x="689" y="733" width="64" height="38" rx="18"/><rect x="757" y="733" width="64" height="38" rx="18"/><rect x="825" y="733" width="64" height="38" rx="18"/><rect x="893" y="733" width="64" height="38" rx="18"/></g>
+<g text-anchor="middle" class="tiny"><text x="585" y="757">COMPILER</text><text x="653" y="757">BUILD</text><text x="721" y="757">TARGET</text><text x="789" y="757">API</text><text x="857" y="757">IMAGE</text><text x="925" y="757">8.0</text></g>
+<path d="M493 552h51m-9-8 9 8-9 8M906 552h71m-9-8 9 8-9 8" fill="none" stroke="#5ad7cf" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1014" y="324" width="410" height="452" rx="22" fill="#102a3b" stroke="#2b5063"/>
+<text x="1044" y="367" class="label" fill="#67ded1">02  EVIDENCE REPORT</text>
+<rect x="1042" y="390" width="354" height="54" rx="12" fill="#0b1d2b" stroke="#24495a"/><circle cx="1068" cy="417" r="6" fill="#63e6c7"/><text x="1086" y="423" class="mono" font-size="16">6 check categories scanned</text>
+<text x="1048" y="483" font-size="14" font-weight="700" letter-spacing="1.1" class="muted">SAMPLE FINDINGS</text>
+<rect x="1042" y="493" width="354" height="68" rx="12" fill="#143346" stroke="#24495a"/><text x="1064" y="521" class="mono" font-size="16" fill="#7be0d5">main.c:8</text><text x="1064" y="547" class="mono" font-size="16">ChannelCreate(0)</text>
+<rect x="1042" y="574" width="354" height="68" rx="12" fill="#143346" stroke="#24495a"/><text x="1064" y="602" class="mono" font-size="16" fill="#7be0d5">Makefile:1</text><text x="1064" y="628" class="mono" font-size="16">CC = qcc</text>
+<text x="1048" y="688" class="mono muted" font-size="16">report.md  +  report.json</text><text x="1048" y="721" class="mono" font-size="15" font-weight="700" fill="#7be0d5">CI gate: --require qnx_api</text><text x="1048" y="750" font-size="13" class="muted">Static matches do not prove a QNX build.</text>
+<text x="750" y="854" text-anchor="middle" font-size="20" font-weight="700" fill="#d3e4e9">SCAN  ·  CITE  ·  OPTIONAL CI GATE</text>
+<text x="750" y="895" text-anchor="middle" font-size="17" class="muted">Static evidence guides review; a real QNX 8.0 build still needs validation.</text>
+</svg>
